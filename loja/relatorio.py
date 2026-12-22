@@ -2,6 +2,10 @@
 
 from collections import defaultdict
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+# Campina Grande segue o fuso de Fortaleza na base IANA.
+FUSO_DA_LOJA = ZoneInfo("America/Fortaleza")
 
 
 def data_do_pedido(criado_em: int) -> str:
@@ -10,7 +14,7 @@ def data_do_pedido(criado_em: int) -> str:
     `criado_em` é o instante do pedido em segundos desde a época Unix,
     como gravado pelo sistema de pagamentos.
     """
-    return datetime.fromtimestamp(criado_em).date().isoformat()
+    return datetime.fromtimestamp(criado_em, FUSO_DA_LOJA).date().isoformat()
 
 
 def vendas_por_dia(pedidos: list[dict]) -> dict[str, int]:
